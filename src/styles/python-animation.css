@@ -1,0 +1,204 @@
+/* Syntax Colors — Light Theme */
+.python-animation {
+    --syntax-keyword: #875A86;
+    --syntax-string: #35666C;
+    --syntax-function: #956331;
+    --syntax-class: #956331;
+    --syntax-self: #777065;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Syntax Colors — Dark Theme */
+[data-theme="dark"] .python-animation {
+    --syntax-keyword: #C6A0CF;
+    --syntax-string: #79ADB4;
+    --syntax-function: #D8B481;
+    --syntax-class: #D8B481;
+    --syntax-self: #A3A3A3;
+}
+
+/* macOS Window */
+.python-window {
+    width: 100%;
+    background-color: var(--color-background);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* Window Header */
+.python-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--space-12);
+    padding-inline: var(--space-4);
+
+    background-color: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* macOS Window Controls */
+.window-controls {
+    position: absolute;
+    left: var(--space-4);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.window-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+}
+
+.window-close {
+    background-color: #FF5F57;
+}
+
+.window-minimize {
+    background-color: #FEBC2E;
+}
+
+.window-maximize {
+    background-color: #28C840;
+}
+
+/* Filename */
+.python-filename {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+}
+
+/* Code Editor */
+.python-editor {
+    padding-block: var(--space-6);
+    padding-right: var(--space-4);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-relaxed);
+
+    color: var(--color-text);
+    overflow-x: auto;
+}
+
+/* Individual Code Line */
+.python-line {
+    display: flex;
+    align-items: baseline;
+    min-height: 1.8em;
+}
+
+/* Line Numbers */
+.python-line-number {
+    flex: 0 0 var(--space-12);
+    padding-right: var(--space-4);
+
+    text-align: right;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+
+    user-select: none;
+}
+
+/* Code Content */
+.python-line-content {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    white-space: pre;
+}
+
+/* Syntax Highlighting */
+.python-keyword {
+    color: var(--syntax-keyword);
+}
+
+.python-string {
+    color: var(--syntax-string);
+}
+
+.python-function {
+    color: var(--syntax-function);
+}
+
+.python-class {
+    color: var(--syntax-class);
+}
+
+.python-self {
+    color: var(--syntax-self);
+}
+
+.python-default {
+    color: var(--color-text);
+}
+
+/* Typing Cursor */
+.python-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+
+    background-color: var(--color-accent);
+    vertical-align: text-bottom;
+
+    animation: cursor-blink 800ms step-end infinite;
+}
+
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Editor Status Bar */
+.python-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: var(--space-2) var(--space-4);
+
+    background-color: var(--color-surface);
+    border-top: var(--border-width) solid var(--color-border);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.python-status-details {
+    display: flex;
+    gap: var(--space-4);
+}
+
+/* Screen Reader Accessible Code */
+.python-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .python-cursor {
+        animation: none;
+        display: none;
+    }
+}

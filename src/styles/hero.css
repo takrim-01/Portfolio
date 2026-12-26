@@ -1,0 +1,59 @@
+/* Hero container */
+.hero {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: var(--layout-grid-gap);
+    padding-inline: var(--layout-page-padding);
+    padding-top: var(--space-24);
+    padding-bottom: var(--layout-section-gap);
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+}
+
+/* Introduction container */
+.hero-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Eyebrow text */
+.hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-muted);
+}
+
+/* Main headline */
+.hero-title {
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+}
+
+/* Primary headline */
+.hero-title-primary {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-hero);
+    color: var(--color-text);
+}
+
+/* Expressive headline */
+.hero-title-expressive {
+    display: block;
+    font-family: var(--font-expressive);
+    font-size: var(--font-size-expressive);
+    color: var(--color-accent);
+}
+
+/* Description */
+.hero-description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-muted);
+    max-width: 65ch;
+}

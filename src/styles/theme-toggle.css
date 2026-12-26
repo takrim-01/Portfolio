@@ -1,0 +1,16 @@
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    width: var(--space-8);
+    height: var(--space-8);
+    cursor: pointer;
+    transition: color var(--duration-normal) var(--ease-standard);
+}
+
+.theme-toggle:hover {
+    color: var(--color-accent);
+}

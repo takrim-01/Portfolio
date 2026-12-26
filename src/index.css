@@ -1,0 +1,70 @@
+@import url("./styles/tokens.css");
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global Body Styling */
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+
+    transition:
+        background-color var(--duration-normal) var(--ease-standard),
+        color var(--duration-normal) var(--ease-standard);
+}
+
+/* Global Link Styling */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Theme Transitions */
+.navbar,
+.navbar-brand,
+.navbar-links a,
+.hero-eyebrow,
+.hero-title-primary,
+.hero-title-expressive,
+.hero-description {
+    transition:
+        color var(--duration-normal) var(--ease-standard),
+        border-color var(--duration-normal) var(--ease-standard);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .navbar,
+    .navbar-brand,
+    .navbar-links a,
+    .hero-eyebrow,
+    .hero-title-primary,
+    .hero-title-expressive,
+    .hero-description,
+    .theme-toggle {
+        transition: none;
+    }
+}
+
+/* Circular Theme Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
+}

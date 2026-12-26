@@ -1,0 +1,61 @@
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--layout-navbar-height);
+    margin-inline: var(--layout-page-padding);
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* Wordmark */
+.navbar-brand {
+    font-family: var(--font-wordmark);
+    font-size: 2rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    line-height: var(--line-height-tight);
+}
+
+/* Navigation container */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+/* Navigation links */
+.navbar-links a {
+    position: relative;
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+/* Animated underline */
+.navbar-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: var(--border-width);
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+/* Hover and keyboard focus */
+.navbar-links a:hover::after,
+.navbar-links a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .navbar-links a::after {
+        transition: none;
+    }
+}
