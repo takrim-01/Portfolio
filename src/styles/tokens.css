@@ -13,6 +13,13 @@
     --color-border: #A9B4C0;
     --color-accent: #3569A8;
 
+    /* Footer — Light Theme */
+    --color-footer-background: #2C4054;
+    --color-footer-text: #F5F0E6;
+    --color-footer-muted: #C4D1DD;
+    --color-footer-accent: #B4D4E4;
+    --color-footer-border: #536779;
+
     /* Typography */
     --font-heading: 'DM Serif Display', serif;
     --font-expressive: 'Allura', cursive;
@@ -110,8 +117,12 @@
     --color-power-indicator: #73B788;
 }
 
-/* Colors — Dark Theme */
+/* ========================================
+   Dark Theme
+   ======================================== */
+
 [data-theme="dark"] {
+    /* Dark Theme Colors */
     --color-background: #0C0C0C;
     --color-background-intermediate: #141C24;
     --color-background-layer-1: #101419;
@@ -121,6 +132,13 @@
     --color-surface: #171717;
     --color-border: #292929;
     --color-accent: #79ADB4;
+
+    /* Footer — Dark Theme */
+    --color-footer-background: #111E2B;
+    --color-footer-text: #F5F0E6;
+    --color-footer-muted: #A3A3A3;
+    --color-footer-accent: #79ADB4;
+    --color-footer-border: #34495E;
 
     /* Retro Computer — Gunmetal Blue */
     --color-hardware: #43566A;

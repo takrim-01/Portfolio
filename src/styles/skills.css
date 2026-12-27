@@ -1,0 +1,175 @@
+/* Skills section */
+.skills {
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding-inline: var(--layout-page-padding);
+    padding-top: var(--layout-section-gap);
+    padding-bottom: var(--layout-section-gap);
+    scroll-margin-top: var(--layout-navbar-height);
+}
+
+/* Section eyebrow */
+.skills-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-12);
+}
+
+/* Asymmetric editorial layout */
+.skills-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: var(--layout-grid-gap);
+}
+
+/* Left — Editorial introduction */
+.skills-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.skills-title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text);
+}
+
+.skills-title-expressive {
+    font-family: var(--font-expressive);
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-accent);
+}
+
+.skills-description {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Right — Technical toolkit */
+.skills-toolkit {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Individual skill category */
+.skill-category {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+.skill-category:last-child {
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* Numbered experience label */
+.skill-category-label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-muted);
+}
+
+/* Category heading */
+.skill-category-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text);
+}
+
+/* Technology names */
+.skill-category-items {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-muted);
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .skills-eyebrow {
+        margin-bottom: var(--space-8);
+    }
+
+    .skills-title {
+        font-size: clamp(3rem, 7vw, 5rem);
+    }
+
+    .skills-title-expressive {
+        font-size: clamp(4rem, 9vw, 6.5rem);
+    }
+
+    .skill-category-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .skills-layout {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-12);
+    }
+
+    .skills-eyebrow {
+        margin-bottom: var(--space-6);
+    }
+
+    .skills-intro {
+        gap: var(--space-4);
+    }
+
+    .skills-title {
+        font-size: clamp(3rem, 10vw, 5rem);
+    }
+
+    .skills-title-expressive {
+        font-size: clamp(4rem, 13vw, 6.5rem);
+    }
+
+    .skill-category {
+        padding-block: var(--space-4);
+    }
+
+    .skill-category-title {
+        font-size: var(--font-size-xl);
+    }
+}
+
+/* Small mobile */
+@media (max-width: 479px) {
+    .skills-layout {
+        gap: var(--space-8);
+    }
+
+    .skill-category-items {
+        font-size: var(--font-size-xs);
+    }
+}

@@ -1,0 +1,210 @@
+/* Vision section */
+.vision {
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding-inline: var(--layout-page-padding);
+    padding-block: var(--layout-section-gap);
+    scroll-margin-top: var(--layout-navbar-height);
+}
+
+/* Section eyebrow */
+.vision-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-12);
+}
+
+/* Centered editorial layout */
+.vision-layout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-24);
+}
+
+/* Oversized background typography */
+.vision-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 20vw, 18rem);
+    font-weight: var(--font-weight-regular);
+    line-height: 1;
+    letter-spacing: var(--letter-spacing-tight);
+    white-space: nowrap;
+
+    color: var(--color-text);
+    opacity: 0.055;
+
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+}
+
+/* Main content */
+.vision-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+    width: 100%;
+}
+
+/* Main statement */
+.vision-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text);
+}
+
+/* Expressive statement */
+.vision-title-expressive {
+    font-family: var(--font-expressive);
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-accent);
+    margin-top: var(--space-2);
+}
+
+/* Decorative divider */
+.vision-divider {
+    width: var(--space-12);
+    height: var(--border-width);
+    background-color: var(--color-accent);
+}
+
+/* Closing statement */
+.vision-description {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-wider);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Scroll reveal animation */
+.vision-visible .vision-title {
+    animation: vision-reveal 900ms var(--ease-smooth) both;
+}
+
+.vision-visible .vision-divider {
+    animation: vision-reveal 900ms var(--ease-smooth) 200ms both;
+}
+
+.vision-visible .vision-description {
+    animation: vision-reveal 900ms var(--ease-smooth) 350ms both;
+}
+
+@keyframes vision-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+
+    .vision-eyebrow {
+        margin-bottom: var(--space-8);
+    }
+
+    .vision-layout {
+        padding-block: var(--space-16);
+    }
+
+    .vision-title {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .vision-title-expressive {
+        font-size: clamp(3.5rem, 8vw, 6rem);
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .vision-eyebrow {
+        margin-bottom: var(--space-6);
+    }
+
+    .vision-layout {
+        padding-block: var(--space-12);
+    }
+
+    .vision-content {
+        gap: var(--space-6);
+    }
+
+    .vision-title {
+        font-size: clamp(1.875rem, 6vw, 3rem);
+    }
+
+    .vision-title-expressive {
+        font-size: clamp(2.75rem, 9vw, 4.5rem);
+    }
+
+    .vision-background {
+        font-size: clamp(5rem, 22vw, 10rem);
+    }
+
+}
+
+/* Small mobile */
+@media (max-width: 479px) {
+
+    .vision-layout {
+        padding-block: var(--space-8);
+    }
+
+    .vision-title {
+        font-size: clamp(1.5rem, 6.5vw, 2rem);
+    }
+
+    .vision-title-expressive {
+        font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    .vision-description {
+        letter-spacing: var(--letter-spacing-wide);
+    }
+
+}
+
+/* Accessibility — reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .vision-visible .vision-title,
+    .vision-visible .vision-divider,
+    .vision-visible .vision-description {
+        animation: none;
+    }
+
+}

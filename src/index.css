@@ -77,3 +77,8 @@ html {
 html::-webkit-scrollbar {
     display: none;
 }
+
+.content-wrapper {
+    width: 100%;
+    background-color: var(--color-background-secondary);
+}
