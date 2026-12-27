@@ -68,3 +68,12 @@ a {
 ::view-transition-new(root) {
     z-index: 2;
 }
+
+/* Hide page scrollbar */
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}

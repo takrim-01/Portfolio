@@ -3,10 +3,10 @@ import Hero from './sections/Hero.jsx';
 
 function App() {
     return (
-        <>
+        <div className="hero-wrapper">
             <Navbar />
             <Hero />
-        </>
+        </div>
     );
 }
 

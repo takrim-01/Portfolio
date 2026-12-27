@@ -1,13 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap');
 
 :root {
-    /* Colors — Light Theme */
-    --color-background: #F5F0E6;
-    --color-text: #1B1B1B;
-    --color-text-muted: #777065;
-    --color-surface: #EAE4D9;
-    --color-border: #DCD5C9;
-    --color-accent: #35666C;
+    /* Light Theme Colors */
+    --color-background: #E8EBEE;
+    --color-background-intermediate: #D5DEE7;
+    --color-background-layer-1: #DEE5EB;
+    --color-background-secondary: #C4D1DD;
+    --color-text: #23374D;
+    --color-text-muted: #526477;
+    --color-surface: #D8DFE6;
+    --color-border: #A9B4C0;
+    --color-accent: #3569A8;
 
     /* Typography */
     --font-heading: 'DM Serif Display', serif;
@@ -15,6 +19,7 @@
     --font-body: 'Inter', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
     --font-wordmark: 'Cormorant Garamond', serif;
+    --font-navbar: 'Barlow Condensed', sans-serif;
 
     /* Font Size */
     --font-size-xs: 0.75rem;
@@ -25,6 +30,8 @@
     --font-size-section: clamp(1.75rem, 3vw, 3rem);
     --font-size-hero: clamp(2rem, 4.5vw, 5rem);
     --font-size-expressive: clamp(2.75rem, 6vw, 6.5rem);
+    --font-size-wordmark: 2.25rem;
+    --font-size-terminal: 0.75rem;
 
     /* Font Weight */
     --font-weight-regular: 400;
@@ -63,6 +70,21 @@
     --layout-grid-gap: clamp(1.5rem, 3vw, 3rem);
     --layout-navbar-height: 4.5rem;
 
+    /* Responsive Layout */
+    --layout-hero-padding-top: var(--space-12);
+    --layout-hero-intro-gap: var(--space-6);
+    --layout-navbar-padding: var(--space-4);
+    --layout-navbar-link-gap: var(--space-8);
+    --layout-computer-max-width: 100%;
+    --layout-touch-target: 2.75rem;
+
+    /* Retro Computer Dimensions */
+    --computer-monitor-padding: var(--space-4);
+    --computer-bezel-padding: var(--space-3);
+    --computer-screen-padding: var(--space-4);
+    --computer-screen-min-height: 300px;
+    --computer-drive-width: 65px;
+
     /* Border and Radius */
     --border-width: 1px;
     --radius-none: 0;
@@ -77,14 +99,114 @@
     --duration-slow: 600ms;
     --ease-standard: ease-in-out;
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Retro Computer — Light Theme */
+    --color-hardware: #A0ADBA;
+    --color-hardware-rim: #718395;
+    --color-hardware-shadow: #8B99A8;
+    --color-hardware-highlight: #CDD5DD;
+    --color-terminal: #152538;
+    --color-terminal-text: #A5D5F4;
+    --color-power-indicator: #73B788;
 }
 
 /* Colors — Dark Theme */
 [data-theme="dark"] {
     --color-background: #0C0C0C;
+    --color-background-intermediate: #141C24;
+    --color-background-layer-1: #101419;
+    --color-background-secondary: #1A2834;
     --color-text: #F5F0E6;
     --color-text-muted: #A3A3A3;
     --color-surface: #171717;
     --color-border: #292929;
     --color-accent: #79ADB4;
+
+    /* Retro Computer — Gunmetal Blue */
+    --color-hardware: #43566A;
+    --color-hardware-rim: #263747;
+    --color-hardware-shadow: #151D27;
+    --color-hardware-highlight: #657A8D;
+    --color-terminal: #091622;
+    --color-terminal-text: #79ADB4;
+}
+
+/* ========================================
+   Tablet — Below 1024px
+   ======================================== */
+
+@media (max-width: 1023px) {
+    :root {
+        /* Typography */
+        --font-size-hero: clamp(2.5rem, 5.5vw, 4rem);
+        --font-size-expressive: clamp(3.25rem, 7vw, 5rem);
+        --font-size-wordmark: 2rem;
+
+        /* Layout */
+        --layout-page-padding: clamp(2rem, 4vw, 2.5rem);
+        --layout-section-gap: var(--space-24);
+        --layout-grid-gap: var(--space-8);
+        --layout-hero-padding-top: var(--space-8);
+        --layout-navbar-link-gap: var(--space-6);
+        --layout-computer-max-width: 32rem;
+    }
+}
+
+/* ========================================
+   Mobile — Below 768px
+   ======================================== */
+
+@media (max-width: 767px) {
+    :root {
+        /* Typography */
+        --font-size-hero: clamp(2rem, 7vw, 3rem);
+        --font-size-expressive: clamp(2.75rem, 9vw, 4rem);
+        --font-size-section: clamp(1.75rem, 5vw, 2.5rem);
+        --font-size-wordmark: 1.875rem;
+        --font-size-terminal: 0.75rem;
+
+        /* Layout */
+        --layout-page-padding: clamp(1rem, 4vw, 1.5rem);
+        --layout-section-gap: var(--space-16);
+        --layout-grid-gap: var(--space-8);
+        --layout-navbar-height: 4.5rem;
+        --layout-navbar-padding: var(--space-3);
+        --layout-hero-padding-top: var(--space-8);
+        --layout-hero-intro-gap: var(--space-4);
+        --layout-computer-max-width: 30rem;
+
+        /* Retro Computer */
+        --computer-monitor-padding: var(--space-3);
+        --computer-bezel-padding: var(--space-2);
+        --computer-screen-padding: var(--space-3);
+        --computer-screen-min-height: 260px;
+        --computer-drive-width: 48px;
+    }
+}
+
+/* ========================================
+   Compact Mobile — Below 480px
+   ======================================== */
+
+@media (max-width: 479px) {
+    :root {
+        /* Typography */
+        --font-size-hero: clamp(1.875rem, 7.5vw, 2.5rem);
+        --font-size-expressive: clamp(2.5rem, 10vw, 3.5rem);
+        --font-size-wordmark: 1.75rem;
+
+        /* Layout */
+        --layout-page-padding: var(--space-4);
+        --layout-section-gap: var(--space-12);
+        --layout-grid-gap: var(--space-6);
+        --layout-hero-padding-top: var(--space-6);
+        --layout-computer-max-width: 100%;
+
+        /* Retro Computer */
+        --computer-monitor-padding: var(--space-2);
+        --computer-bezel-padding: var(--space-2);
+        --computer-screen-padding: var(--space-2);
+        --computer-screen-min-height: 240px;
+        --computer-drive-width: 36px;
+    }
 }

@@ -1,35 +1,116 @@
 /* Navbar container */
 .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     min-height: var(--layout-navbar-height);
-    margin-inline: var(--layout-page-padding);
-    border-bottom: var(--border-width) solid var(--color-border);
+    padding-inline: var(--layout-page-padding);
+    padding-block: var(--layout-navbar-padding);
+
+    background-color: color-mix(
+        in srgb,
+        var(--color-background) 65%,
+        transparent
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
-/* Wordmark */
+/* Gradient navbar divider */
+.navbar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--border-width);
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-accent) 50%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+}
+
+/* Wordmark container */
 .navbar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex-shrink: 0;
+}
+
+/* Wordmark name */
+.navbar-brand-name {
     font-family: var(--font-wordmark);
-    font-size: 2rem;
+    font-size: var(--font-size-wordmark);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text);
     line-height: var(--line-height-tight);
+}
+
+/* Wordmark full stop */
+.navbar-brand-dot {
+    color: var(--color-accent);
+}
+
+/* Wordmark subtitle */
+.navbar-brand-subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-muted);
+}
+
+/* Navigation controls */
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--layout-navbar-link-gap);
 }
 
 /* Navigation container */
 .navbar-links {
     display: flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--layout-navbar-link-gap);
 }
 
 /* Navigation links */
 .navbar-links a {
     position: relative;
-    font-family: var(--font-body);
-    font-size: var(--font-size-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+/* Navigation numbers */
+.navbar-link-number {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-accent);
+}
+
+/* Navigation text */
+.navbar-link-text {
+    font-family: var(--font-navbar);
+    font-size: var(--font-size-lg);
     font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
     color: var(--color-text);
 }
 
@@ -44,7 +125,8 @@
     background-color: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform var(--duration-normal) var(--ease-standard);
+    transition: transform var(--duration-normal)
+        var(--ease-standard);
 }
 
 /* Hover and keyboard focus */
@@ -53,9 +135,164 @@
     transform: scaleX(1);
 }
 
+/* Mobile menu button */
+.navbar-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--layout-touch-target);
+    height: var(--layout-touch-target);
+
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-text);
+
+    cursor: pointer;
+
+    transition: color var(--duration-fast)
+        var(--ease-standard);
+}
+
+.navbar-menu-toggle:hover {
+    color: var(--color-accent);
+}
+
+.navbar-menu-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Mobile menu animation */
+@keyframes navbar-menu-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   Tablet — Below 1024px
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .navbar-controls {
+        gap: var(--space-6);
+    }
+
+    .navbar-links {
+        gap: var(--space-6);
+    }
+}
+
+/* ========================================
+   Mobile — Below 768px
+   ======================================== */
+
+@media (max-width: 767px) {
+    .navbar-controls {
+        gap: var(--space-2);
+    }
+
+    /* Display hamburger button */
+    .navbar-menu-toggle {
+        display: inline-flex;
+    }
+
+    /* Touch-friendly theme toggle */
+    .navbar-controls .theme-toggle {
+        width: var(--layout-touch-target);
+        height: var(--layout-touch-target);
+    }
+
+    /* Mobile navigation dropdown */
+    .navbar-links {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: var(--space-4)
+            var(--layout-page-padding);
+
+        background-color: var(--color-background);
+
+        border-bottom: var(--border-width)
+            solid var(--color-border);
+
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+
+        max-height: 70dvh;
+        overflow-y: auto;
+    }
+
+    /* Open mobile menu */
+    .navbar-links.open {
+        display: flex;
+        animation: navbar-menu-enter
+            var(--duration-normal)
+            var(--ease-smooth);
+    }
+
+    /* Mobile navigation links */
+    .navbar-links a {
+        justify-content: center;
+        min-height: var(--layout-touch-target);
+        padding-block: var(--space-4);
+
+        border-bottom: var(--border-width)
+            solid var(--color-border);
+    }
+
+    .navbar-links a:last-child {
+        border-bottom: none;
+    }
+
+    .navbar-link-text {
+        font-size: var(--font-size-xl);
+        letter-spacing: var(--letter-spacing-wide);
+    }
+
+    /* Disable desktop underline on mobile */
+    .navbar-links a::after {
+        display: none;
+    }
+}
+
+/* ========================================
+   Compact Mobile — Below 480px
+   ======================================== */
+
+@media (max-width: 479px) {
+    .navbar-brand-subtitle {
+        font-size: 0.625rem;
+    }
+
+    .navbar-controls {
+        gap: var(--space-1);
+    }
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-    .navbar-links a::after {
+    .navbar-links a::after,
+    .navbar-menu-toggle {
         transition: none;
+    }
+
+    .navbar-links.open {
+        animation: none;
     }
 }
