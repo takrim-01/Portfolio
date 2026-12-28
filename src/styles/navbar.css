@@ -1,3 +1,4 @@
+
 /* Navbar container */
 .navbar {
     position: fixed;
@@ -9,10 +10,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-2);
 
-    min-height: var(--layout-navbar-height);
+    height: var(--layout-navbar-height);
     padding-inline: var(--layout-page-padding);
     padding-block: var(--layout-navbar-padding);
+
+    background-color: var(--color-background);
 
     background-color: color-mix(
         in srgb,
@@ -72,6 +76,7 @@
     font-weight: var(--font-weight-regular);
     letter-spacing: var(--letter-spacing-wider);
     color: var(--color-text-muted);
+    white-space: nowrap;
 }
 
 /* Navigation controls */
@@ -79,6 +84,7 @@
     display: flex;
     align-items: center;
     gap: var(--layout-navbar-link-gap);
+    flex-shrink: 0;
 }
 
 /* Navigation container */
@@ -125,6 +131,7 @@
     background-color: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
+
     transition: transform var(--duration-normal)
         var(--ease-standard);
 }
@@ -135,6 +142,13 @@
     transform: scaleX(1);
 }
 
+/* Keyboard accessibility */
+.navbar-brand:focus-visible,
+.navbar-links a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
 /* Mobile menu button */
 .navbar-menu-toggle {
     display: none;
@@ -143,6 +157,7 @@
 
     width: var(--layout-touch-target);
     height: var(--layout-touch-target);
+    flex-shrink: 0;
 
     padding: 0;
     border: none;
@@ -183,11 +198,11 @@
 
 @media (max-width: 1023px) {
     .navbar-controls {
-        gap: var(--space-6);
+        gap: var(--layout-navbar-link-gap);
     }
 
     .navbar-links {
-        gap: var(--space-6);
+        gap: var(--layout-navbar-link-gap);
     }
 }
 
@@ -209,6 +224,7 @@
     .navbar-controls .theme-toggle {
         width: var(--layout-touch-target);
         height: var(--layout-touch-target);
+        flex-shrink: 0;
     }
 
     /* Mobile navigation dropdown */
@@ -234,13 +250,22 @@
 
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
 
-        max-height: 70dvh;
+        max-height: calc(
+            100vh - var(--layout-navbar-height)
+        );
+
+        max-height: calc(
+            100dvh - var(--layout-navbar-height)
+        );
+
         overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     /* Open mobile menu */
     .navbar-links.open {
         display: flex;
+
         animation: navbar-menu-enter
             var(--duration-normal)
             var(--ease-smooth);

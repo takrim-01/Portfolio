@@ -1,3 +1,4 @@
+
 /* Entire computer */
 .retro-computer {
     width: 100%;
@@ -8,14 +9,19 @@
 
 /* Monitor casing */
 .retro-monitor {
+    width: 100%;
+    min-width: 0;
     padding: var(--computer-monitor-padding);
+
     background: linear-gradient(
         145deg,
         var(--color-hardware-highlight),
         var(--color-hardware) 35%
     );
+
     border: var(--border-width) solid var(--color-hardware-rim);
     border-radius: var(--radius-md);
+
     box-shadow:
         6px 8px 0 var(--color-hardware-shadow),
         inset 2px 2px 0 var(--color-hardware-highlight),
@@ -24,23 +30,31 @@
 
 /* Recessed screen frame */
 .retro-bezel {
+    width: 100%;
     min-width: 0;
     padding: var(--computer-bezel-padding);
+
     background-color: var(--color-hardware-rim);
     border-radius: var(--radius-sm);
+
     box-shadow: inset 3px 3px 5px rgba(0, 0, 0, 0.3);
 }
 
 /* CRT display */
 .retro-screen {
     position: relative;
+    width: 100%;
     min-width: 0;
     min-height: var(--computer-screen-min-height);
+
     padding: var(--computer-screen-padding);
+
     background-color: var(--color-terminal);
     color: var(--color-terminal-text);
+
     border-radius: 6% / 4%;
     box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6);
+
     overflow: hidden;
 }
 
@@ -49,12 +63,14 @@
     content: "";
     position: absolute;
     inset: 0;
+
     background: repeating-linear-gradient(
         transparent 0px,
         transparent 2px,
         rgba(0, 0, 0, 0.12) 2px,
         rgba(0, 0, 0, 0.12) 3px
     );
+
     pointer-events: none;
     z-index: 2;
 }
@@ -65,7 +81,10 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+
+    min-width: 0;
     margin-top: var(--space-4);
+
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
     color: var(--color-text);
@@ -75,6 +94,7 @@
 .retro-brand {
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-wide);
+    white-space: nowrap;
 }
 
 /* Power status */
@@ -83,14 +103,17 @@
     align-items: center;
     gap: var(--space-2);
     flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .retro-power-indicator {
     width: 6px;
     height: 6px;
     flex-shrink: 0;
+
     border-radius: var(--radius-full);
     background-color: var(--color-power-indicator);
+
     box-shadow: 0 0 6px var(--color-power-indicator);
 }
 
@@ -98,7 +121,9 @@
 .retro-vents {
     width: 45px;
     height: 12px;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-width: 16px;
+
     background: repeating-linear-gradient(
         90deg,
         var(--color-hardware-rim) 0px,
@@ -114,13 +139,18 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+
+    min-width: 0;
     min-height: var(--space-12);
+
     margin-top: var(--space-2);
     margin-inline: -8px;
     padding-inline: var(--space-4);
+
     background-color: var(--color-hardware);
     border: var(--border-width) solid var(--color-hardware-rim);
     border-radius: var(--radius-sm);
+
     box-shadow:
         6px 8px 0 var(--color-hardware-shadow),
         inset 0 2px 0 var(--color-hardware-highlight);
@@ -132,6 +162,9 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     color: var(--color-text);
+
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 /* Floppy disk drive bays */
@@ -139,14 +172,68 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
+    min-width: 0;
 }
 
 .retro-drive-slot {
     width: var(--computer-drive-width);
+    min-width: 0;
     height: 6px;
+
     background-color: var(--color-hardware-rim);
     border-bottom: var(--border-width) solid var(--color-hardware-highlight);
+
     box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   Compact Laptop — 1024px to 1279px
+   ======================================== */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .retro-computer {
+        --computer-monitor-padding: var(--space-3);
+        --computer-bezel-padding: var(--space-2);
+        --computer-screen-padding: var(--space-3);
+        --computer-drive-width: 56px;
+    }
+
+    .retro-system-unit {
+        margin-inline: -4px;
+    }
+}
+
+/* ========================================
+   Tablet — Below 1024px
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .retro-system-unit {
+        margin-inline: -4px;
+    }
+}
+
+/* ========================================
+   Tablet Landscape
+   ======================================== */
+
+@media (min-width: 900px) and (max-width: 1023px)
+    and (orientation: landscape) {
+
+    .retro-computer {
+        --computer-monitor-padding: var(--space-3);
+        --computer-bezel-padding: var(--space-2);
+        --computer-screen-padding: var(--space-3);
+        --computer-drive-width: 48px;
+    }
+
+    .retro-controls {
+        font-size: 0.6875rem;
+    }
+
+    .retro-drive-bays {
+        gap: var(--space-3);
+    }
 }
 
 /* ========================================
@@ -218,5 +305,35 @@
 
     .retro-drive-slot {
         height: 5px;
+    }
+}
+
+/* ========================================
+   Extra Compact Mobile — Below 360px
+   ======================================== */
+
+@media (max-width: 359px) {
+    .retro-computer {
+        --computer-monitor-padding: var(--space-2);
+        --computer-bezel-padding: var(--space-1);
+        --computer-screen-padding: var(--space-2);
+        --computer-drive-width: 28px;
+    }
+
+    .retro-controls {
+        gap: var(--space-1);
+    }
+
+    .retro-brand {
+        letter-spacing: var(--letter-spacing-normal);
+    }
+
+    .retro-vents {
+        width: 20px;
+        min-width: 12px;
+    }
+
+    .retro-drive-bays {
+        gap: var(--space-1);
     }
 }

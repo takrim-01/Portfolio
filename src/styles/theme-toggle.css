@@ -1,16 +1,52 @@
+
+/* Theme toggle button */
 .theme-toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
+
+    width: var(--layout-touch-target);
+    height: var(--layout-touch-target);
+    flex-shrink: 0;
+
+    padding: 0;
     border: none;
+
+    background-color: transparent;
     color: var(--color-text);
-    width: var(--space-8);
-    height: var(--space-8);
+
     cursor: pointer;
-    transition: color var(--duration-normal) var(--ease-standard);
+
+    transition: color var(--duration-fast)
+        var(--ease-standard);
 }
 
-.theme-toggle:hover {
+/* Theme icon */
+.theme-toggle svg {
+    flex-shrink: 0;
+}
+
+/* Desktop hover interaction */
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        color: var(--color-accent);
+    }
+}
+
+/* Touch interaction */
+.theme-toggle:active {
     color: var(--color-accent);
+}
+
+/* Keyboard accessibility */
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
 }

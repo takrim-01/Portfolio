@@ -1,3 +1,4 @@
+
 /* Layered architectural background */
 .hero-wrapper {
     --gradient-angle: 120deg;
@@ -32,11 +33,14 @@
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: center;
     gap: var(--layout-grid-gap);
+
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+
     padding-inline: var(--layout-page-padding);
     padding-top: var(--layout-hero-padding-top);
     padding-bottom: var(--layout-section-gap);
-    max-width: var(--layout-max-width);
-    margin-inline: auto;
 }
 
 /* Introduction container */
@@ -52,6 +56,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
+
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
@@ -69,8 +74,10 @@
 
 /* Main headline */
 .hero-title {
+    min-width: 0;
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-tight);
+    overflow-wrap: break-word;
 }
 
 /* Primary headline */
@@ -96,6 +103,7 @@
     line-height: var(--line-height-relaxed);
     color: var(--color-text-muted);
     max-width: 65ch;
+    overflow-wrap: break-word;
 }
 
 /* Action container */
@@ -114,11 +122,15 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-3);
+
+    min-height: var(--layout-touch-target);
+    max-width: 100%;
     padding: var(--space-3) var(--space-4);
 
     font-family: var(--font-mono);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
+    text-align: center;
 
     border: var(--border-width) solid var(--color-text);
     box-shadow: 4px 4px 0 var(--color-border);
@@ -129,13 +141,19 @@
         box-shadow var(--duration-fast) var(--ease-standard);
 }
 
+/* Action icons */
+.hero-action-primary svg,
+.hero-action-secondary svg {
+    flex-shrink: 0;
+}
+
 /* Primary action */
 .hero-action-primary {
     background-color: var(--color-text);
     color: var(--color-background);
 }
 
-/* Secondary action - Resume */
+/* Secondary action — Resume */
 .hero-action-secondary {
     background-color: var(--color-surface);
     color: var(--color-text);
@@ -172,6 +190,31 @@
 }
 
 /* ========================================
+   Compact Laptop — 1024px to 1279px
+   ======================================== */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .hero {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: var(--space-8);
+    }
+
+    .hero-title-primary {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+    }
+
+    .hero-title-expressive {
+        font-size: clamp(3rem, 5.5vw, 4.5rem);
+    }
+
+    .hero-actions {
+        gap: var(--space-4);
+    }
+}
+
+/* ========================================
    Tablet — Below 1024px
    ======================================== */
 
@@ -193,11 +236,6 @@
     .hero-ai {
         margin-top: var(--space-4);
     }
-
-    .hero-action-primary,
-    .hero-action-secondary {
-        min-height: var(--layout-touch-target);
-    }
 }
 
 /* ========================================
@@ -208,13 +246,28 @@
     and (orientation: landscape) {
 
     .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
         align-items: center;
+        gap: var(--space-6);
     }
 
     .hero-wrapper {
         --gradient-angle: 115deg;
         --gradient-start: 57%;
+    }
+
+    .hero-title-primary {
+        font-size: clamp(2.25rem, 4vw, 3rem);
+    }
+
+    .hero-title-expressive {
+        font-size: clamp(3rem, 5.5vw, 4rem);
+    }
+
+    .hero-actions {
+        gap: var(--space-3);
     }
 
     .hero-ai {
@@ -261,21 +314,38 @@
         align-items: stretch;
     }
 
-    .hero-action-primary {
-        flex: 1 1 auto;
-    }
-
-    .hero-action-secondary {
-        flex: 1 1 auto;
-    }
-
     .hero-action-primary,
     .hero-action-secondary {
+        flex: 1 1 auto;
         font-size: var(--font-size-xs);
     }
 
     .hero-ai {
         margin-top: var(--space-2);
+    }
+}
+
+/* ========================================
+   Extra Compact Mobile — Below 360px
+   ======================================== */
+
+@media (max-width: 359px) {
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-action-primary,
+    .hero-action-secondary {
+        width: 100%;
+        font-size: var(--font-size-sm);
+    }
+
+    .hero-title-primary {
+        font-size: 1.75rem;
+    }
+
+    .hero-title-expressive {
+        font-size: 2.5rem;
     }
 }
 

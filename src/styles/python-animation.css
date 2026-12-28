@@ -1,7 +1,10 @@
+
 /* Terminal container */
 .python-animation {
     width: 100%;
     min-width: 0;
+    max-width: 100%;
+
     font-family: var(--font-mono);
     font-size: var(--font-size-terminal);
     color: var(--color-terminal-text);
@@ -13,46 +16,70 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--space-2);
+
+    min-width: 0;
     padding-bottom: var(--space-2);
+
     border-bottom: var(--border-width) solid currentColor;
+
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-wide);
 }
 
 /* Terminal body */
 .python-terminal-body {
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
+
     padding-top: var(--space-4);
+
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-terminal-text) transparent;
 }
 
 /* Command line */
 .python-terminal-command {
     margin-bottom: var(--space-3);
     opacity: 0.7;
+    overflow-wrap: anywhere;
 }
 
 /* Python code */
 .python-terminal-code {
     min-height: 19.8em;
+    max-width: 100%;
+
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
-    white-space: pre;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+
     text-shadow: 0 0 5px currentColor;
 }
 
 /* Code element */
 .python-terminal-code code {
     font: inherit;
+    white-space: inherit;
+    overflow-wrap: inherit;
 }
 
 /* Completion message */
 .python-terminal-complete {
     margin-top: var(--space-3);
+
     visibility: hidden;
     opacity: 0;
+
     overflow-wrap: anywhere;
 }
 
@@ -60,7 +87,9 @@
 .python-terminal-complete.visible {
     visibility: visible;
     opacity: 1;
-    animation: terminal-fade-in var(--duration-slow)
+
+    animation: terminal-fade-in
+        var(--duration-slow)
         var(--ease-standard);
 }
 
@@ -68,7 +97,12 @@
 .python-ai-actions {
     display: flex;
     justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
     margin-top: var(--space-4);
+
     visibility: hidden;
     opacity: 0;
 }
@@ -82,7 +116,9 @@
 .python-ai-actions.visible {
     visibility: visible;
     opacity: 1;
-    animation: terminal-fade-in var(--duration-slow)
+
+    animation: terminal-fade-in
+        var(--duration-slow)
         var(--ease-standard);
 }
 
@@ -94,15 +130,22 @@
     gap: var(--space-2);
 
     width: 100%;
+    min-width: 0;
+    min-height: var(--layout-touch-target);
+
     padding: var(--space-2) var(--space-4);
 
     font-family: var(--font-mono);
     font-size: var(--font-size-terminal);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-normal);
+    text-align: center;
+
+    overflow-wrap: anywhere;
 
     color: var(--color-terminal-text);
     background-color: transparent;
+
     border: var(--border-width) solid var(--color-terminal-text);
     border-radius: var(--radius-none);
 
@@ -144,11 +187,15 @@
 /* Block cursor */
 .python-cursor {
     display: inline-block;
+
     width: 0.6em;
     height: 1em;
+
     margin-left: 2px;
+
     background-color: var(--color-terminal-text);
     vertical-align: text-bottom;
+
     animation: cursor-blink 800ms step-end infinite;
 }
 
@@ -173,22 +220,45 @@
 /* Accessible content */
 .python-accessible {
     position: absolute;
+
     width: 1px;
     height: 1px;
+
     padding: 0;
     margin: -1px;
+
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
 }
 
 /* ========================================
-   Tablet — Below 1024px
+   Compact Laptop — 1024px to 1279px
    ======================================== */
 
-@media (max-width: 1023px) {
-    .python-ai-button {
-        min-height: var(--layout-touch-target);
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .python-terminal-body {
+        padding-top: var(--space-3);
+    }
+
+    .python-terminal-code {
+        text-shadow: 0 0 4px currentColor;
+    }
+}
+
+/* ========================================
+   Tablet Landscape
+   ======================================== */
+
+@media (min-width: 900px) and (max-width: 1023px)
+    and (orientation: landscape) {
+
+    .python-terminal-header {
+        letter-spacing: var(--letter-spacing-normal);
+    }
+
+    .python-terminal-body {
+        padding-top: var(--space-3);
     }
 }
 
@@ -199,8 +269,6 @@
 @media (max-width: 767px) {
     .python-terminal-body {
         padding-top: var(--space-3);
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-terminal-text) transparent;
     }
 
     .python-terminal-command {
@@ -230,7 +298,7 @@
 
 @media (max-width: 479px) {
     .python-terminal-header {
-        font-size: 0.625rem;
+        font-size: 0.6875rem;
         letter-spacing: var(--letter-spacing-normal);
     }
 
@@ -244,6 +312,25 @@
 
     .python-ai-actions {
         margin-top: var(--space-2);
+    }
+}
+
+/* ========================================
+   Extra Compact Mobile — Below 360px
+   ======================================== */
+
+@media (max-width: 359px) {
+    .python-terminal-header {
+        gap: var(--space-1);
+    }
+
+    .python-terminal-code {
+        line-height: var(--line-height-normal);
+        min-height: 22em;
+    }
+
+    .python-ai-button {
+        padding-inline: var(--space-2);
     }
 }
 
